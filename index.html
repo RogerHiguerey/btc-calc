@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora Minería Bitcoin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans min-h-screen flex items-center justify-center">
+  <div class="bg-white shadow-lg rounded-lg p-8 max-w-md w-full">
+    <h1 class="text-2xl font-bold mb-4 text-center">🧮 Calculadora Minería Bitcoin</h1>
+    
+    <label for="ths" class="block text-sm font-medium mb-1">Ingresa tu poder de hash (TH/s):</label>
+    <input type="number" id="ths" class="w-full p-2 border rounded mb-4" placeholder="Ej. 100" />
+
+    <label for="btcPrice" class="block text-sm font-medium mb-1">Precio actual del BTC (USD):</label>
+    <input type="number" id="btcPrice" class="w-full p-2 border rounded mb-4" placeholder="Ej. 114000" />
+
+    <button onclick="calcularProduccion()" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">
+      Calcular Producción
+    </button>
+
+    <div id="resultado" class="mt-6 text-center text-lg font-semibold"></div>
+  </div>
+
+  <script>
+    function calcularProduccion() {
+      const ths = parseFloat(document.getElementById('ths').value);
+      const btcPrice = parseFloat(document.getElementById('btcPrice').value);
+
+      if (isNaN(ths) || isNaN(btcPrice) || ths <= 0 || btcPrice <= 0) {
+        document.getElementById('resultado').innerText = "⚠️ Ingresa valores válidos.";
+        return;
+      }
+
+      const redHashrate = 991_000_000; // TH/s
+      const recompensaDiariaBTC = 144 * 3.125; // bloques por día × recompensa por bloque
+
+      const btcPorThsDia = recompensaDiariaBTC / redHashrate;
+      const rendimientoPorThs = btcPorThsDia * btcPrice;
+      const produccionBruta = ths * rendimientoPorThs;
+
+      document.getElementById('resultado').innerText = `💰 Producción estimada: $${produccionBruta.toFixed(2)} USD/día`;
+    }
+  </script>
+</body>
+</html>
